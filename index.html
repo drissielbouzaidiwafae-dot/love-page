@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WASH KATBGHINI?</title>
+    <style>
+        :root {
+            --pink-gradient: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            --soft-pink: #fce4ec;
+            --hot-pink: #ff4081;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--soft-pink);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating background elements */
+        .heart {
+            position: absolute;
+            color: rgba(255, 64, 129, 0.2);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 90%;
+        }
+
+        .teddy {
+            width: 150px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            color: var(--hot-pink);
+            margin-bottom: 30px;
+            font-size: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 12px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 50px;
+        }
+
+        #btn-ah {
+            background: var(--pink-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 64, 129, 0.3);
+        }
+
+        #btn-ah:hover {
+            transform: scale(1.1);
+        }
+
+        #btn-la {
+            background: white;
+            color: var(--hot-pink);
+            border: 2px solid var(--hot-pink);
+            position: relative;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #message {
+            font-size: 2.5rem;
+            color: var(--hot-pink);
+            font-weight: 800;
+            animation: fadeIn 1s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-card">
+        <svg class="teddy" viewBox="0 0 200 200">
+            <circle cx="100" cy="110" r="60" fill="#a67c52" />
+            <circle cx="60" cy="60" r="25" fill="#a67c52" />
+            <circle cx="140" cy="60" r="25" fill="#a67c52" />
+            <circle cx="100" cy="120" r="25" fill="#fce4ec" />
+            <circle cx="85" cy="100" r="5" fill="#333" />
+            <circle cx="115" cy="100" r="5" fill="#333" />
+            <path d="M 90 125 Q 100 135 110 125" fill="none" stroke="#333" stroke-width="3" />
+        </svg>
+
+        <h1 id="question">WASH KATBGHINI ?</h1>
+
+        <div class="btn-group" id="actions">
+            <button id="btn-ah">AH</button>
+            <button id="btn-la">LA</button>
+        </div>
+
+        <div id="message" class="hidden">ANA TWBGHIK BZZEF ❤️</div>
+    </div>
+
+    <script>
+        const btnAh = document.getElementById('btn-ah');
+        const btnLa = document.getElementById('btn-la');
+        const mainCard = document.getElementById('main-card');
+        const actions = document.getElementById('actions');
+        const question = document.getElementById('question');
+        const message = document.getElementById('message');
+
+        // Function to create floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // "LA" button moves away on hover
+        btnLa.addEventListener('mouseover', () => {
+            const x = Math.random() * (window.innerWidth - btnLa.clientWidth);
+            const y = Math.random() * (window.innerHeight - btnLa.clientHeight);
+            
+            btnLa.style.position = 'fixed';
+            btnLa.style.left = x + 'px';
+            btnLa.style.top = y + 'px';
+        });
+
+        // "AH" button click interaction
+        btnAh.addEventListener('click', () => {
+            question.classList.add('hidden');
+            actions.classList.add('hidden');
+            message.classList.remove('hidden');
+            
+            // Celebration effect
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 50);
+            }
+        });
+    </script>
+</body>
+</html>
